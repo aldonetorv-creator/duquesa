@@ -302,14 +302,14 @@ svg.ic{display:block;width:100%;height:100%;overflow:visible}
 }
 
 /* =============== ABERTURA =============== */
-.intro{--st:min(56vh,40vw,520px);display:none;position:fixed;inset:0;z-index:200;background:var(--ib,#020c05);place-items:center;transition:opacity 1.2s var(--ease)}
-.intro-show .intro{display:grid}
+.intro{--st:min(56vh,40vw,520px);display:none;position:fixed;inset:0;z-index:200;background:var(--ib,#020c05);align-items:center;justify-content:center;transition:opacity 1.2s var(--ease)}
+.intro-show .intro{display:flex}
 .intro-lock,.intro-lock body{overflow:hidden}
 .intro.out{opacity:0;pointer-events:none}
-.i-stage{position:absolute;left:50%;top:50%;display:flex;flex-direction:column;align-items:center;transform:translate(-50%,-50%);transition:transform 1.8s var(--ease)}
-.i-media{position:relative;width:var(--st);aspect-ratio:1;flex:none}
-.intro.out .i-stage{transform:translate(-50%,-50%) scale(1.07)}
-.i-v,.i-still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-mask-image:radial-gradient(closest-side,#000 82%,transparent 100%);mask-image:radial-gradient(closest-side,#000 82%,transparent 100%)}
+.i-stage{position:relative;flex:none;display:flex;flex-direction:column;align-items:center;transition:transform 1.8s var(--ease)}
+.i-media{position:relative;width:var(--st);height:var(--st);flex:none;overflow:hidden;-webkit-mask-image:radial-gradient(closest-side,#000 82%,transparent 100%);mask-image:radial-gradient(closest-side,#000 82%,transparent 100%)}
+.intro.out .i-stage{transform:scale(1.07)}
+.i-v,.i-still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .i-still{opacity:0;transition:opacity 1.8s var(--ease)}
 .intro.still .i-still{opacity:1}
 .i-word{position:relative;width:calc(var(--st)*.84);margin-top:calc(var(--st)*-.09);opacity:0;transform:translateY(12px);-webkit-mask-image:linear-gradient(90deg,#000 44%,transparent 56%);mask-image:linear-gradient(90deg,#000 44%,transparent 56%);-webkit-mask-size:250% 100%;mask-size:250% 100%;-webkit-mask-position:100% 0;mask-position:100% 0;transition:opacity 1.4s var(--ease),transform 2s var(--ease),-webkit-mask-position 2.4s var(--ease),mask-position 2.4s var(--ease)}
@@ -335,8 +335,8 @@ svg.ic{display:block;width:100%;height:100%;overflow:visible}
 <div class="intro" role="region" aria-label="Abertura">
   <div class="i-stage" aria-hidden="true">
     <div class="i-media">
-    <video class="i-v" muted playsinline preload="auto" disablepictureinpicture disableremoteplayback tabindex="-1"><source src="media/abertura.mp4" type="video/mp4"></video>
-    <img class="i-still" src="media/abertura-final.webp" alt="" width="960" height="960">
+    <video class="i-v" muted playsinline preload="auto" disablepictureinpicture disableremoteplayback tabindex="-1"><source src="media/abertura-2.mp4" type="video/mp4"></video>
+    <img class="i-still" src="media/abertura-2.webp" alt="" width="960" height="960">
     </div>
     <div class="i-word"><svg viewBox="668 430 940 184">
       <defs><linearGradient id="gw" gradientUnits="userSpaceOnUse" x1="668" y1="0" x2="1608" y2="0" gradientTransform="translate(-1000 0)">
