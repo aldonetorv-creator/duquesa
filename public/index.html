@@ -277,21 +277,45 @@ svg.ic{display:block;width:100%;height:100%;overflow:visible}
 .marq-in,.seal .rg,.v-scroll i::after{animation:none}
 *{scroll-behavior:auto!important}
 }
+/* =============== CELULAR =============== */
+.ft-b{align-items:center}
+.toast{bottom:max(24px,calc(env(safe-area-inset-bottom) + 12px))}
+@media (max-width:600px){.toast{left:16px;right:16px;justify-content:center}}
+@media (max-width:860px){.v-hint{display:none}}
+@media (max-width:720px){
+.v-hero .hx img{object-position:66% 30%}
+.v-hero .sh{background:linear-gradient(0deg,rgba(17,31,22,.95) 0%,rgba(17,31,22,.86) 42%,rgba(17,31,22,.56) 70%,rgba(17,31,22,.3) 84%,rgba(17,31,22,.62) 100%)}
+.v-hero h1,.v-hero .lead{text-shadow:0 2px 26px rgba(10,20,14,.7)}
+.v-hero .lead{color:#D5DDD6}
+}
+@media (max-width:600px){
+.ft-b{flex-direction:column;align-items:flex-start;gap:14px}
+.v-lines a{grid-template-columns:76px minmax(0,1fr);gap:8px 18px;padding:20px 0}
+.v-lines .th{width:76px}
+.v-lines h3{font-size:clamp(32px,9vw,38px)}
+.v-lines p{font-size:14px;line-height:1.55}
+.v-lines svg.ar{display:none}
+}
+@media (max-width:700px){
+.pc-add{transform:none;left:auto;right:10px;bottom:10px;width:44px;min-height:44px;border-radius:50%;font-size:0}
+.pc-add::before{content:"+";font-size:22px;font-weight:300}
+}
 
 /* =============== ABERTURA =============== */
-.intro{display:none;position:fixed;inset:0;z-index:200;background:var(--ib,#020c05);place-items:center;transition:opacity 1.2s var(--ease)}
+.intro{--st:min(56vh,40vw,520px);display:none;position:fixed;inset:0;z-index:200;background:var(--ib,#020c05);place-items:center;transition:opacity 1.2s var(--ease)}
 .intro-show .intro{display:grid}
 .intro-lock,.intro-lock body{overflow:hidden}
 .intro.out{opacity:0;pointer-events:none}
-.i-stage{position:absolute;left:50%;top:50%;width:min(94vw,80vh,780px);aspect-ratio:1;transform:translate(-50%,-50%);transition:transform 1.8s var(--ease)}
+.i-stage{position:absolute;left:50%;top:50%;display:flex;flex-direction:column;align-items:center;transform:translate(-50%,-50%);transition:transform 1.8s var(--ease)}
+.i-media{position:relative;width:var(--st);aspect-ratio:1;flex:none}
 .intro.out .i-stage{transform:translate(-50%,-50%) scale(1.07)}
-.i-v,.i-still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-mask-image:radial-gradient(closest-side,#000 66%,transparent 100%);mask-image:radial-gradient(closest-side,#000 66%,transparent 100%)}
+.i-v,.i-still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-mask-image:radial-gradient(closest-side,#000 82%,transparent 100%);mask-image:radial-gradient(closest-side,#000 82%,transparent 100%)}
 .i-still{opacity:0;transition:opacity 1.8s var(--ease)}
 .intro.still .i-still{opacity:1}
-.i-word{position:absolute;left:21%;right:21%;top:69%;opacity:0;transform:translateY(12px);-webkit-mask-image:linear-gradient(90deg,#000 44%,transparent 56%);mask-image:linear-gradient(90deg,#000 44%,transparent 56%);-webkit-mask-size:250% 100%;mask-size:250% 100%;-webkit-mask-position:100% 0;mask-position:100% 0;transition:opacity 1.4s var(--ease),transform 2s var(--ease),-webkit-mask-position 2.4s var(--ease),mask-position 2.4s var(--ease)}
+.i-word{position:relative;width:calc(var(--st)*.84);margin-top:calc(var(--st)*-.09);opacity:0;transform:translateY(12px);-webkit-mask-image:linear-gradient(90deg,#000 44%,transparent 56%);mask-image:linear-gradient(90deg,#000 44%,transparent 56%);-webkit-mask-size:250% 100%;mask-size:250% 100%;-webkit-mask-position:100% 0;mask-position:100% 0;transition:opacity 1.4s var(--ease),transform 2s var(--ease),-webkit-mask-position 2.4s var(--ease),mask-position 2.4s var(--ease)}
 .i-word svg{display:block;width:100%;height:auto;overflow:visible}
 .intro.w .i-word{opacity:1;transform:none;-webkit-mask-position:0 0;mask-position:0 0}
-.i-tag{position:absolute;left:0;right:0;top:84%;text-align:center;font:400 clamp(16px,2.3vmin,21px)/1.4 Italiana,Georgia,serif;letter-spacing:.04em;color:#AFBDB2;opacity:0;transform:translateY(8px);transition:opacity 1.6s var(--ease) .9s,transform 1.8s var(--ease) .9s}
+.i-tag{position:relative;margin:calc(var(--st)*.075) 0 0;white-space:nowrap;text-align:center;font:400 clamp(16px,2.3vmin,21px)/1.4 Italiana,Georgia,serif;letter-spacing:.04em;color:#AFBDB2;opacity:0;transform:translateY(8px);transition:opacity 1.6s var(--ease) .9s,transform 1.8s var(--ease) .9s}
 .intro.w .i-tag{opacity:1;transform:none}
 .i-skip{position:fixed;top:max(18px,env(safe-area-inset-top));right:max(18px,env(safe-area-inset-right));display:flex;align-items:center;gap:12px;min-height:44px;padding:0 7px 0 18px;border:1px solid rgba(238,240,234,.2);border-radius:999px;background:rgba(8,18,12,.4);color:#E6EAE3;font:400 13px/1 Poppins,system-ui,sans-serif;letter-spacing:.03em;opacity:0;transition:opacity .9s var(--ease) .5s,border-color .4s,background .4s}
 .intro.ready .i-skip{opacity:1}
@@ -302,15 +326,18 @@ svg.ic{display:block;width:100%;height:100%;overflow:visible}
 .i-skip .pr{stroke:#D8C08E;stroke-width:1.5;stroke-dasharray:69.12;stroke-dashoffset:69.12;transform:rotate(-90deg);transform-origin:15px 15px}
 .i-skip .ch{stroke:currentColor;stroke-width:1.4;stroke-linejoin:round}
 @media (max-width:600px){.i-skip{padding-left:16px;font-size:12.5px}}
-@media (max-aspect-ratio:4/5){.i-stage{width:min(135vw,76vh)}}
+@media (max-aspect-ratio:4/5){.intro{--st:min(92vw,54vh,560px)}}
+@media (max-height:500px){.intro{--st:min(62vh,40vw)}.i-tag{display:none}}
 @media (prefers-reduced-motion:reduce){.intro{display:none!important}}
 </style>
 </head>
 <body>
 <div class="intro" role="region" aria-label="Abertura">
   <div class="i-stage" aria-hidden="true">
+    <div class="i-media">
     <video class="i-v" muted playsinline preload="auto" disablepictureinpicture disableremoteplayback tabindex="-1"><source src="media/abertura.mp4" type="video/mp4"></video>
-    <img class="i-still" src="media/abertura-final.webp" alt="" width="810" height="810">
+    <img class="i-still" src="media/abertura-final.webp" alt="" width="960" height="960">
+    </div>
     <div class="i-word"><svg viewBox="668 430 940 184">
       <defs><linearGradient id="gw" gradientUnits="userSpaceOnUse" x1="668" y1="0" x2="1608" y2="0" gradientTransform="translate(-1000 0)">
         <stop offset="0" stop-color="#CDAA6C"/><stop offset=".43" stop-color="#CDAA6C"/><stop offset=".5" stop-color="#FFF1CF"/><stop offset=".57" stop-color="#CDAA6C"/><stop offset="1" stop-color="#CDAA6C"/>
