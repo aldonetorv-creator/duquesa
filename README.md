@@ -7,7 +7,7 @@ Página inicial de loja na proposta **Verde**: verde da marca, dourado e tipogra
 ```
 public/
   index.html      página (HTML, CSS e JS no mesmo arquivo)
-  media/          vídeo da abertura (abertura.mp4) e o quadro final (abertura-final.webp)
+  media/          vídeo da abertura (abertura-2.mp4) e o quadro final (abertura-2.webp); ao trocar o vídeo, use um nome novo, porque o celular guarda a mídia por 7 dias
   img/            fotos das joias (WebP)
   fonts/          Italiana e Poppins (woff2) + fonts.css
   favicon.svg
