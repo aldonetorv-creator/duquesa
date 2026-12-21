@@ -1,0 +1,6 @@
+// Publicação como Cloudflare Worker com arquivos estáticos (opcional; no Cloudflare Pages basta apontar para a pasta public).
+{
+  "name": "duquesa",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./public" }
+}
