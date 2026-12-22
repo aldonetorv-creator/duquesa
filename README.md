@@ -12,16 +12,23 @@ public/
   fonts/          Italiana e Poppins (woff2) + fonts.css
   favicon.svg
   _headers        cache e noindex
+fontes/abertura/  roteiro do Blender que gera o vídeo da abertura
+fontes/testes/    testes com Playwright (desktop, celular e gravação)
 ```
 
-## Publicar no Cloudflare Pages
+## Publicação (Cloudflare Worker)
 
-1. No painel do Cloudflare: **Workers & Pages → Create → Pages → Connect to Git**.
-2. Escolha o repositório `duquesa`.
-3. Framework preset: **None**. Build command: deixe em branco. Build output directory: **`public`**.
-4. **Save and Deploy**. Cada `git push` na branch `main` publica de novo.
+O site está no ar como Worker **duquesa**: https://duquesa.aldonetorv.workers.dev
 
-Se preferir publicar como Worker, o `wrangler.jsonc` já aponta para `public/` (`npx wrangler deploy`).
+No painel: **Workers & Pages → duquesa → Settings → Build**. Ligue o repositório `duquesa` com:
+- branch de produção `main`
+- build command vazio
+- deploy command `npx wrangler deploy`
+- root directory `/`
+
+Com isso, cada `git push` na `main` publica de novo.
+
+Situação atual, histórico e como continuar: veja **[PASSAGEM.md](PASSAGEM.md)**.
 
 ## Observações
 
