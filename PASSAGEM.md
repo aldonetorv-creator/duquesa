@@ -173,3 +173,12 @@ Os testes precisam de `playwright` com Chromium. A gravação usa `--force-devic
 - Gosta de **ver capturas antes** de algo ser publicado.
 - Quer elegância e sofisticação, com animações sutis.
 - Já criou o repositório. Não quer que se criem repositórios ou ambientes novos sem necessidade.
+
+## 11. Questionário do Thiago (dono da Duquesa)
+
+- **Página escondida:** `/questionario-thiago-4f7k/` (arquivos em `public/questionario-thiago-4f7k/`). Não há link para ela no site, e o site inteiro tem `noindex`. O endereço está neste repositório público, então "escondida" quer dizer só "fora dos links".
+- **Respostas:** o formulário envia para `POST /api/questionario`. O Worker (`src/worker.js`) grava cada envio no KV **`duquesa-questionario`** (binding `RESPOSTAS`), com a chave `resposta:<data e hora>:<código>`. Vale o envio mais recente.
+- **Ler as respostas:** painel da Cloudflare → Storage & databases → Workers KV → `duquesa-questionario`. Não há rota que devolva respostas pela internet, de propósito.
+- **Rascunho:** fica no `localStorage` do aparelho de quem responde (`duquesa-questionario-v1`).
+- **Testar localmente:** `npx wrangler dev` (o KV é simulado em `.wrangler/`); `npx wrangler kv key list --binding RESPOSTAS --local`.
+- As perguntas são as mesmas do documento "Questionário para o site da Duquesa" (Claude Docs).

@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Questionário do site · Duquesa Semi Joias</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/fonts.css">
+<style>
+:root{--verde:#1C2F23;--verde2:#3E6246;--ouro:#D8C08E;--ouro2:#9C7A3C;--marfim:#F6F3EC;--papel:#FFFDF8;--tinta:#1C2F23;--mut:#5C6B60;--linha:#DCD5C6;--erro:#A1402F;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--marfim);color:var(--tinta);font:16px/1.6 "Poppins",system-ui,sans-serif;font-weight:300;overflow-x:clip}
+h1,h2{font-family:"Italiana",Georgia,serif;font-weight:400;line-height:1.08;margin:0}
+button,input,textarea{font:inherit;color:inherit}
+a{color:inherit}
+.wrap{width:min(100% - 40px,820px);margin-inline:auto}
+
+/* topo */
+.hero{background:var(--verde);color:#EEF0EA;padding:44px 0 56px}
+.hero img{width:170px;height:auto;display:block;margin-bottom:38px}
+.hero h1{font-size:clamp(38px,6vw,58px);color:#EEF0EA}
+.hero p{max-width:36em;color:rgba(238,240,234,.82);margin:18px 0 0}
+.hero ul{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:8px;color:rgba(238,240,234,.82);font-size:15px}
+.hero li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ouro);margin:0 12px 2px 0;vertical-align:middle}
+.ess{color:var(--ouro2);font-weight:500;font-size:12px;letter-spacing:.02em;white-space:nowrap}
+.hero .ess{color:var(--ouro)}
+
+/* barra fixa */
+.bar{position:sticky;top:0;z-index:10;background:rgba(246,243,236,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--linha)}
+.bar .wrap{display:flex;align-items:center;gap:16px;padding:12px 0}
+.prog{flex:1;display:grid;gap:6px}
+.prog b{font-weight:500;font-size:14px}
+.prog small{color:var(--mut);font-size:13px}
+.track{height:3px;background:var(--linha);border-radius:3px;overflow:hidden}
+.track i{display:block;height:100%;width:0;background:var(--ouro2);transition:width .6s var(--ease)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 22px;border:0;border-radius:2px;background:var(--verde);color:#EEF0EA;font-weight:500;font-size:14px;cursor:pointer;text-decoration:none;transition:background .3s}
+.btn:hover{background:var(--verde2)}
+.btn.ghost{background:transparent;color:var(--verde);box-shadow:inset 0 0 0 1px var(--verde)}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,.chip:focus-visible{outline:2px solid var(--ouro2);outline-offset:2px}
+.nav{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:0 0 12px}
+.nav::-webkit-scrollbar{display:none}
+.chip{flex:none;font-size:13px;padding:6px 12px;border-radius:20px;border:1px solid var(--linha);text-decoration:none;color:var(--mut);background:var(--papel)}
+.chip.done{border-color:var(--ouro2);color:var(--tinta)}
+
+/* seções e perguntas */
+section{padding:56px 0 8px}
+section h2{font-size:clamp(32px,4.6vw,44px);color:var(--verde)}
+section>.wrap>p{color:var(--mut);margin:12px 0 0;max-width:38em}
+.q{background:var(--papel);border:1px solid var(--linha);border-radius:4px;padding:22px 22px 20px;margin-top:16px}
+.q>label,.q>.lb{display:block;font-weight:400;margin-bottom:12px}
+.q .n{color:var(--ouro2);font-weight:500;margin-right:6px}
+.q .ess{margin-left:8px}
+textarea,input[type=text],input[type=email]{width:100%;font-size:16px;font-weight:300;padding:12px 14px;border:1px solid var(--linha);border-radius:3px;background:#fff;transition:border-color .3s}
+textarea{min-height:92px;resize:vertical;line-height:1.5}
+textarea:focus,input:focus{border-color:var(--verde2);outline:none}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.opt span{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border:1px solid var(--linha);border-radius:22px;background:#fff;font-size:14px;transition:all .25s}
+.opt input:checked+span{background:var(--verde);border-color:var(--verde);color:#EEF0EA}
+.opt input:focus-visible+span{outline:2px solid var(--ouro2);outline-offset:2px}
+.hint{color:var(--mut);font-size:14px;margin:-4px 0 12px}
+.hint ul{margin:6px 0 0;padding-left:18px}
+.q.falta{border-color:var(--erro)}
+
+/* envio */
+.fim{padding:64px 0 90px}
+.fim .box{background:var(--verde);color:#EEF0EA;border-radius:4px;padding:36px 30px}
+.fim h2{font-size:clamp(32px,4.6vw,44px);color:#EEF0EA}
+.fim p{color:rgba(238,240,234,.82);margin:14px 0 22px;max-width:36em}
+.fim .btn{background:var(--ouro);color:var(--verde)}
+.fim .btn:hover{background:#E6D3A8}
+.fim .btn.ghost{background:transparent;color:#EEF0EA;box-shadow:inset 0 0 0 1px rgba(238,240,234,.5)}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.msg{margin-top:18px;font-size:15px;min-height:1.5em}
+.msg.err{color:#F2B8AA}
+.faltas{margin:0 0 20px;padding-left:18px;color:rgba(238,240,234,.82);font-size:15px}
+.faltas a{color:var(--ouro)}
+.salvo{font-size:13px;color:var(--mut)}
+.ok{display:none;text-align:left}
+.ok.on{display:block}
+.trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:0 0 40px}
+@media (max-width:600px){.bar .wrap{gap:12px}.btn{padding:0 16px}.q{padding:18px 16px}.hero{padding:34px 0 44px}.hero img{width:140px;margin-bottom:28px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <img src="logo.svg" alt="Duquesa Semi Joias">
+    <h1>Questionário para o site da Duquesa</h1>
+    <p>Thiago, estas respostas transformam a proposta de site da Duquesa em um site pronto para vender: cada informação passa a ser verdadeira e cada botão leva a um canal real.</p>
+    <ul>
+      <li>Responda do jeito mais fácil: frases curtas ou tópicos bastam.</li>
+      <li>As respostas ficam salvas neste aparelho. Dá para parar e continuar depois.</li>
+      <li>Se não souber ou ainda não tiver decidido, escreva "não sei". Isso também ajuda.</li>
+      <li>As perguntas marcadas como <span class="ess">essencial</span> são as que travam o lançamento.</li>
+      <li>Pode enviar em partes: cada envio chega completo, e vale o mais recente.</li>
+    </ul>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="prog">
+      <b id="pTxt">0 de 0 respondidas</b>
+      <div class="track"><i id="pBar"></i></div>
+      <small id="pEss">Essenciais: 0 de 0</small>
+    </div>
+    <a class="btn" href="#enviar">Enviar</a>
+  </div>
+  <div class="wrap"><nav class="nav" id="nav" aria-label="Seções"></nav></div>
+</div>
+
+<main id="form"></main>
+
+<div class="fim" id="enviar">
+  <div class="wrap">
+    <div class="box">
+      <div id="pre">
+        <h2>Enviar respostas</h2>
+        <p>Quando enviar, as respostas chegam direto para a equipe que está montando o site. Você pode voltar, completar e enviar de novo quantas vezes quiser.</p>
+        <ul class="faltas" id="faltas" hidden></ul>
+        <div class="q" style="background:transparent;border-color:rgba(238,240,234,.25);margin:0 0 22px">
+          <label for="nome" style="color:#EEF0EA">Seu nome</label>
+          <input type="text" id="nome" autocomplete="name" placeholder="Thiago">
+        </div>
+        <label class="trap" aria-hidden="true">Não preencha <input type="text" id="site" tabindex="-1" autocomplete="off"></label>
+        <div class="acts">
+          <button class="btn" id="btnEnviar" type="button">Enviar respostas</button>
+        </div>
+        <p class="msg" id="msg" role="status" aria-live="polite"></p>
+      </div>
+      <div class="ok" id="ok">
+        <h2>Respostas recebidas. Obrigado!</h2>
+        <p id="okTxt">Elas já estão com a equipe do site. Se quiser completar alguma resposta, é só voltar ao formulário, ajustar e enviar de novo.</p>
+        <div class="acts"><button class="btn ghost" id="btnVoltar" type="button">Voltar ao formulário</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>Duquesa Semi Joias · questionário do site · <span class="salvo" id="salvo"></span></footer>
+
+<script>
+{
+const S = [
+  {id:'marca', t:'1. A marca', d:'Estas respostas alimentam a página "Sobre a marca" e o tom de todos os textos.', q:[
+    {t:'Como e quando a Duquesa começou? Quem fundou e por quê?', e:1},
+    {t:'Por que o nome "Duquesa"? Tem uma história por trás?'},
+    {t:'Em uma frase, o que a Duquesa promete para quem compra?'},
+    {t:'Quem é a cliente típica? Idade, cidade ou região, ocasião de compra (uso próprio ou presente).', e:1},
+    {t:'Por que uma cliente escolhe a Duquesa e não outra loja? Cite até três motivos reais.', e:1},
+    {t:'Quais lojas você considera concorrentes? E quais marcas você admira, mesmo fora do Brasil?'},
+    {t:'A frase "Joias para todos os momentos" é a assinatura oficial da marca? Existe outra que você prefira?'},
+    {t:'Há palavras ou estilos de comunicação que a Duquesa nunca usaria?'},
+    {t:'A Duquesa tem loja física, ateliê ou showroom? Se sim, qual o endereço e o horário?'},
+    {t:'Qual é o nome empresarial e o CNPJ que devem aparecer no rodapé?', e:1, s:1},
+  ]},
+  {id:'produtos', t:'2. Produtos e coleções', d:'Hoje o site mostra quatro linhas (Moissanite, Prata 925, Semijoias e Aço inox) e oito produtos ilustrativos. Estas respostas trocam os exemplos por peças reais.', q:[
+    {t:'As quatro linhas estão corretas? Falta alguma ou alguma deveria sair?', e:1},
+    {t:'Quais peças devem aparecer em destaque na página inicial? Mande nome, preço e linha de 8 a 12 peças.', e:1},
+    {t:'Quantos produtos a loja tem hoje, aproximadamente, e com que frequência chegam novidades?'},
+    {t:'Semijoias: qual o banho (ouro 18k, ródio etc.) e a espessura em milésimos? Há certificado do fornecedor?'},
+    {t:'Prata 925: as peças têm o selo 925 gravado? Há certificado?'},
+    {t:'Moissanite: as pedras têm certificado (por exemplo, GRA)? De que lapidação e tamanhos?'},
+    {t:'Aço inox: é aço cirúrgico 316L? Pode dizer que "não escurece" e "não dá alergia"?'},
+    {t:'Qual a garantia de cada linha (prazo e o que cobre)?', e:1},
+    {t:'As peças são hipoalergênicas? Qual linha é indicada para pele sensível?'},
+    {t:'Há tamanhos (anéis, correntes)? Vocês têm uma tabela de medidas?'},
+    {t:'Existem coleções, edições limitadas ou datas fortes de venda (Dia das Mães, Dia dos Namorados, Natal)?'},
+  ]},
+  {id:'vendas', t:'3. Vendas e atendimento', d:'Esta é a parte mais importante: define para onde vão os botões "Comprar" e "Adicionar à sacola".', q:[
+    {t:'Por onde a Duquesa vende hoje?', e:1, k:'multi', o:['Instagram','WhatsApp','Loja virtual (Nuvemshop, Shopify, Tray etc.)','Shopee ou Mercado Livre','Loja física'], h:'Marque todos e, se quiser, explique abaixo (por exemplo, o endereço da loja virtual).'},
+    {t:'Por qual canal você quer que o site leve a cliente para comprar?', e:1, k:'um', o:['WhatsApp','Instagram','Loja virtual'], h:'<ul><li>WhatsApp: a cliente toca no produto e abre uma conversa com a mensagem já pronta.</li><li>Instagram: o botão leva ao perfil ou ao direct.</li><li>Loja virtual: o site leva direto ao carrinho da loja.</li></ul>'},
+    {t:'Qual o número de WhatsApp de atendimento? É WhatsApp Business?', e:1, s:1},
+    {t:'Qual o horário de atendimento e o tempo médio de resposta?'},
+    {t:'Qual e-mail de contato pode aparecer no site?', s:1},
+    {t:'Formas de pagamento aceitas: Pix, cartão, parcelamento (em quantas vezes, com ou sem juros), boleto?', e:1},
+    {t:'Há desconto no Pix ou na primeira compra? Há cupom ativo?'},
+    {t:'Existe valor mínimo para frete grátis?'},
+    {t:'Vocês querem coletar e-mails para novidades? Se sim, qual ferramenta usam ou querem usar (Mailchimp, RD Station, nenhuma)?'},
+  ]},
+  {id:'entregas', t:'4. Entregas, trocas e cuidados', d:'O rodapé já tem os links "Entregas e prazos", "Trocas e devoluções", "Cuidados com as joias" e "Guia de medidas". Estas respostas viram essas páginas.', q:[
+    {t:'De que cidade saem os envios? Quais transportadoras usam (Correios, Jadlog etc.)?', e:1},
+    {t:'Qual o prazo para postar depois da compra e o prazo médio de entrega por região?', e:1},
+    {t:'Há entrega local, motoboy ou retirada em mãos?'},
+    {t:'Qual a política de trocas: prazo, condições (peça sem uso, com etiqueta) e quem paga o frete?', e:1},
+    {t:'Como funciona a devolução com reembolso (prazo de 7 dias para compras pela internet)?'},
+    {t:'Quais cuidados a cliente deve ter com cada linha (água, perfume, piscina, como guardar e limpar)?'},
+    {t:'Como a cliente descobre o tamanho do anel? Vocês têm um método ou medidor?'},
+  ]},
+  {id:'confirma', t:'5. Confirmações do que já está no site', d:'Tudo o que o site afirma precisa ser verdade. Marque se cada frase está certa e, se não estiver, escreva a versão correta.', ess:1, q:[
+    {t:'"Enviamos para todo Brasil"', k:'conf', e:1},
+    {t:'"Embalagem Duquesa e cartão escrito por você" (presente)', k:'conf', e:1},
+    {t:'"41,7 mil seguidores" no Instagram @duqsaa_', k:'conf', e:1},
+    {t:'Aço inox: "peças resistentes, que não escurecem"', k:'conf', e:1},
+    {t:'Prata 925: "prata de lei com acabamento polido"', k:'conf', e:1},
+    {t:'Moissanite: "devolve mais luz que o diamante e aguenta a rotina"', k:'conf', e:1},
+    {t:'Semijoias: "banho dourado em argolas, colares e anéis"', k:'conf', e:1},
+    {t:'"Lançamentos em primeira mão" e pré-vendas por e-mail', k:'conf', e:1},
+    {t:'Slogan "Joias para todos os momentos"', k:'conf', e:1},
+    {t:'Existem depoimentos ou avaliações reais de clientes (prints do Instagram, Google)? Onde estão? Temos autorização de quem escreveu?', h:'O site não vai inventar depoimentos: só entram os reais, com autorização.'},
+  ]},
+  {id:'fotos', t:'6. Fotos e materiais visuais', d:'As joias do site hoje são imagens 3D feitas para a proposta. Fotos reais são o que mais aumenta a confiança de quem compra.', q:[
+    {t:'Vocês têm fotos profissionais das peças? Em fundo neutro, no corpo (mão, pescoço, orelha) ou das duas formas?', e:1},
+    {t:'Se não tiverem, topam uma sessão de fotos?', k:'um', o:['Sim','Não','Talvez']},
+    {t:'Podemos usar fotos e vídeos do Instagram @duqsaa_ no site?', k:'um', o:['Sim','Não','Só alguns']},
+    {t:'Vocês têm o logo em arquivo original (SVG, PDF ou AI)?', h:'Os arquivos podem ser enviados à parte, por WhatsApp ou Google Drive.'},
+    {t:'Existe manual de marca com cores e fontes oficiais? O site usa o verde #1C2F23 e o dourado #D8C08E. Estão certos?'},
+    {t:'A embalagem tem foto? Ela pode aparecer na seção de presentes.'},
+    {t:'Gostou da abertura em vídeo com o logo dourado? Ela fica ou sai na versão final?', k:'um', o:['Fica','Sai','Fica, com ajustes']},
+  ]},
+  {id:'dominio', t:'7. Domínio, redes e aspectos práticos', q:[
+    {t:'A Duquesa já tem um domínio (por exemplo, duquesa.com.br)? Se não, qual nome preferem registrar?', e:1, s:1},
+    {t:'Quem tem acesso ao registro do domínio (Registro.br ou outro)?'},
+    {t:'Além do Instagram @duqsaa_, a Duquesa está em outras redes (TikTok, Facebook, Pinterest, YouTube)? Quais devem aparecer no site?'},
+    {t:'Vocês usam Google Meu Negócio (perfil no Google Maps)?', k:'um', o:['Sim','Não']},
+    {t:'Querem medir visitas e vendas vindas do site (Google Analytics, Meta Pixel)? Já têm essas contas?'},
+    {t:'Fazem ou pretendem fazer anúncios pagos (Instagram, Google)?'},
+    {t:'Quem vai atualizar produtos e preços depois que o site estiver no ar?'},
+  ]},
+  {id:'prefs', t:'8. Preferências e prioridades', q:[
+    {t:'Qual é o principal objetivo do site nos próximos 3 meses?', e:1, k:'multi', o:['Vender direto','Levar clientes ao WhatsApp','Passar credibilidade','Captar contatos']},
+    {t:'Existe uma data desejada para o lançamento?', e:1, s:1},
+    {t:'Do que você mais gostou na proposta atual? E do que menos gostou?'},
+    {t:'Há algum site, de joias ou não, que você gostaria de usar como referência?'},
+    {t:'Quem na Duquesa aprova textos, fotos e mudanças no site?'},
+    {t:'Tem mais alguma coisa que você gostaria que o site mostrasse ou fizesse?'},
+  ]},
+];
+
+const KEY = 'duquesa-questionario-v1';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// ids estáveis: secao-numero
+const Q = [];
+S.forEach(sec => sec.q.forEach((q, i) => { q.id = sec.id + '-' + (i + 1); q.sec = sec; q.n = i + 1; Q.push(q); }));
+
+const ess = q => q.e ? '<span class="ess">essencial</span>' : '';
+const field = q => {
+  const tx = (ph, rows) => q.s
+    ? `<input type="text" id="${q.id}" name="${q.id}" placeholder="${esc(ph)}">`
+    : `<textarea id="${q.id}" name="${q.id}" rows="${rows}" placeholder="${esc(ph)}"></textarea>`;
+  if (q.k === 'multi' || q.k === 'um') {
+    const type = q.k === 'multi' ? 'checkbox' : 'radio';
+    return `<div class="opts" role="group" aria-labelledby="${q.id}-l">${q.o.map((o, j) =>
+      `<label class="opt"><input type="${type}" name="${q.id}-o" id="${q.id}-o${j}" value="${esc(o)}"><span>${esc(o)}</span></label>`).join('')}</div>` + tx('Comentário (opcional)', 2);
+  }
+  if (q.k === 'conf') {
+    return `<div class="opts" role="group" aria-labelledby="${q.id}-l">${['Está certo','Não está certo','Em parte'].map((o, j) =>
+      `<label class="opt"><input type="radio" name="${q.id}-o" id="${q.id}-o${j}" value="${o}"><span>${o}</span></label>`).join('')}</div>` + tx('Se não estiver certo, a versão correta', 2);
+  }
+  return tx('Sua resposta', 3);
+};
+
+$('#form').innerHTML = S.map(sec => `
+<section id="${sec.id}"><div class="wrap">
+  <h2>${esc(sec.t)}</h2>
+  ${sec.d ? `<p>${esc(sec.d)}${sec.ess ? ' <span class="ess">essencial</span>' : ''}</p>` : ''}
+  ${sec.q.map(q => `
+  <div class="q" data-q="${q.id}">
+    ${q.k ? `<span class="lb" id="${q.id}-l">` : `<label for="${q.id}" id="${q.id}-l">`}<span class="n">${q.n}.</span>${esc(q.t)}${ess(q)}${q.k ? '</span>' : '</label>'}
+    ${q.h ? `<div class="hint">${q.h}</div>` : ''}
+    ${field(q)}
+  </div>`).join('')}
+</div></section>`).join('');
+
+$('#nav').innerHTML = S.map(sec => `<a class="chip" href="#${sec.id}" data-sec="${sec.id}">${esc(sec.t)}</a>`).join('');
+
+// leitura do estado de uma pergunta
+const value = q => {
+  const txt = ($('#' + q.id)?.value || '').trim();
+  const sel = $$(`input[name="${q.id}-o"]:checked`).map(i => i.value);
+  return { sel, txt };
+};
+const answered = q => { const v = value(q); return v.sel.length > 0 || v.txt.length > 0; };
+
+const snapshot = () => {
+  const r = {};
+  Q.forEach(q => { const v = value(q); r[q.id] = { sel: v.sel, txt: v.txt }; });
+  return { r, nome: $('#nome').value };
+};
+
+const save = () => {
+  try { localStorage.setItem(KEY, JSON.stringify(snapshot())); $('#salvo').textContent = 'Respostas salvas neste aparelho'; } catch {}
+};
+
+const restore = () => {
+  let d; try { d = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch {}
+  if (!d) return;
+  Q.forEach(q => {
+    const v = d.r?.[q.id]; if (!v) return;
+    const el = $('#' + q.id); if (el && v.txt) el.value = v.txt;
+    $$(`input[name="${q.id}-o"]`).forEach(i => { i.checked = (v.sel || []).includes(i.value); });
+  });
+  if (d.nome) $('#nome').value = d.nome;
+  $('#salvo').textContent = 'Respostas salvas neste aparelho';
+};
+
+const update = () => {
+  const done = Q.filter(answered).length, E = Q.filter(q => q.e), eDone = E.filter(answered).length;
+  $('#pTxt').textContent = `${done} de ${Q.length} respondidas`;
+  $('#pEss').textContent = `Essenciais: ${eDone} de ${E.length}`;
+  $('#pBar').style.width = (done / Q.length * 100).toFixed(1) + '%';
+  S.forEach(sec => $(`.chip[data-sec="${sec.id}"]`).classList.toggle('done', sec.q.every(answered)));
+};
+
+let t;
+document.addEventListener('input', e => {
+  if (e.target.id === 'site') return;
+  const box = e.target.closest('.q'); if (box) box.classList.remove('falta');
+  update(); clearTimeout(t); t = setTimeout(save, 300);
+});
+
+const faltando = () => Q.filter(q => q.e && !answered(q));
+
+$('#btnEnviar').addEventListener('click', async () => {
+  const btn = $('#btnEnviar'), msg = $('#msg'), list = $('#faltas');
+  const f = faltando();
+  $$('.q.falta').forEach(x => x.classList.remove('falta'));
+  if (f.length && !btn.dataset.confirm) {
+    f.forEach(q => $(`.q[data-q="${q.id}"]`).classList.add('falta'));
+    list.innerHTML = f.slice(0, 8).map(q => `<li><a href="#${q.sec.id}">${esc(q.sec.t)}</a>: ${esc(q.t)}</li>`).join('') + (f.length > 8 ? `<li>e mais ${f.length - 8}</li>` : '');
+    list.hidden = false;
+    msg.className = 'msg';
+    msg.textContent = `Faltam ${f.length} perguntas essenciais. Você pode completar agora ou enviar assim mesmo e completar depois.`;
+    btn.textContent = 'Enviar assim mesmo';
+    btn.dataset.confirm = '1';
+    return;
+  }
+  const respostas = {};
+  Q.forEach(q => {
+    const v = value(q);
+    if (!v.sel.length && !v.txt) return;
+    respostas[q.id] = { secao: q.sec.t, pergunta: q.t, escolha: v.sel.join(', '), resposta: v.txt };
+  });
+  btn.disabled = true; btn.textContent = 'Enviando…'; msg.className = 'msg'; msg.textContent = '';
+  try {
+    const res = await fetch('/api/questionario', {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ nome: $('#nome').value.trim(), site: $('#site').value, respondidas: Object.keys(respostas).length, total: Q.length, respostas }),
+    });
+    const out = await res.json().catch(() => ({}));
+    if (!res.ok || !out.ok) throw new Error(out.erro || 'Falha no envio');
+    save();
+    $('#pre').hidden = true; $('#ok').classList.add('on');
+    $('#okTxt').textContent = `Recebemos ${Object.keys(respostas).length} de ${Q.length} respostas. Elas já estão com a equipe do site. Se quiser completar alguma, é só voltar ao formulário, ajustar e enviar de novo.`;
+    $('#enviar').scrollIntoView({ block: 'start' });
+  } catch (err) {
+    msg.className = 'msg err';
+    msg.textContent = 'Não foi possível enviar agora. Suas respostas continuam salvas neste aparelho. Verifique a internet e tente de novo.';
+  } finally {
+    btn.disabled = false; btn.textContent = 'Enviar respostas'; delete btn.dataset.confirm; list.hidden = true;
+  }
+});
+
+$('#btnVoltar').addEventListener('click', () => {
+  $('#ok').classList.remove('on'); $('#pre').hidden = false;
+  scrollTo({ top: 0 });
+});
+
+restore();
+update();
+}
+</script>
+</body>
+</html>

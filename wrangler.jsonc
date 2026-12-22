@@ -1,6 +1,15 @@
-// Publicação como Cloudflare Worker com arquivos estáticos (opcional; no Cloudflare Pages basta apontar para a pasta public).
+// Cloudflare Worker "duquesa": arquivos estáticos de ./public, publicado a cada push na main (Workers Builds).
+// O script src/worker.js só atende /api/* (respostas do questionário, guardadas no KV duquesa-questionario).
 {
   "name": "duquesa",
+  "main": "src/worker.js",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./public" }
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "kv_namespaces": [
+    { "binding": "RESPOSTAS", "id": "12cdd8f5895f40b2b7ba2ca3858ab875" }
+  ]
 }
