@@ -38,6 +38,8 @@ Documento para quem continua este projeto. Escrito ao fim da conversa na nuvem q
   - o commit ganha o check "Workers Builds: duquesa" no GitHub;
   - o código da página publicada mostra a mudança.
 - **Atenção:** o `name` no `wrangler.jsonc` (`duquesa`) precisa continuar igual ao nome do Worker.
+- **Causa de fundo:** o app **Cloudflare Workers and Pages** no GitHub só tinha acesso ao repositório `controle-gastos`. O `duquesa` foi incluído em GitHub → Settings → Applications → Cloudflare Workers and Pages → Configure. Se a publicação parar de novo, confira isso primeiro.
+- **Onde se trabalha agora:** localmente, em `C:\Duquesa`. A conta `ipsiquiatra-claude` é colaboradora do repositório e envia as alterações.
 
 ## 4. Estrutura do repositório
 
