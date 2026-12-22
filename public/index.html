@@ -329,6 +329,36 @@ svg.ic{display:block;width:100%;height:100%;overflow:visible}
 @media (max-aspect-ratio:4/5){.intro{--st:min(92vw,54vh,560px)}}
 @media (max-height:500px){.intro{--st:min(62vh,40vw)}.i-tag{display:none}}
 @media (prefers-reduced-motion:reduce){.intro{display:none!important}}
+/* respostas do Tiago: garantias, loja física, páginas de ajuda, compra pelo Instagram */
+a.pc-add{display:flex;align-items:center;justify-content:center}
+@media (hover:none){a.pc-add.ig{width:auto;padding:0 16px;border-radius:24px;font-size:12px}a.pc-add.ig::before{content:none}}
+.v-trust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(24px,3vw,48px);padding-block:clamp(40px,5vw,64px);border-block:1px solid var(--line)}
+.v-trust div{display:grid;gap:8px;align-content:start}
+.v-trust svg{width:26px;height:26px;fill:none;stroke:var(--acc);stroke-width:1.2;color:var(--acc);margin-bottom:6px}
+.v-trust b{font-family:var(--dsp);font-weight:400;font-size:clamp(22px,1.9vw,28px);line-height:1.15}
+.v-trust span{font-size:14px;color:var(--mut);line-height:1.6}
+.v-trust-n{text-align:center;font-size:14px;color:var(--mut);margin-top:26px}
+.v-store{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(40px,6vw,100px);align-items:center}
+.v-store h2{font-size:clamp(36px,4vw,60px)}
+.v-store .lead{margin-top:22px}
+.v-store dl{margin:0;display:grid;border-top:1px solid var(--line)}
+.v-store dl div{display:flex;justify-content:space-between;gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
+.v-store dt{font-size:13px;letter-spacing:.1em;color:var(--mut);text-transform:uppercase}
+.v-store dd{margin:0;text-align:right}
+.pg{position:fixed;inset:0 0 0 auto;margin:0;width:min(560px,100%);height:100%;max-height:none;max-width:none;border:0;padding:0;background:var(--bg);color:var(--ink);translate:100% 0;transition:translate .7s var(--ease2),display .7s allow-discrete,overlay .7s allow-discrete}
+.pg[open]{translate:0}
+@starting-style{.pg[open]{translate:100% 0}}
+.pg::backdrop{background:rgba(8,16,11,.55)}
+.pg-in{height:100%;overflow:auto;padding:24px clamp(24px,4vw,52px) 56px}
+.pg-x{display:flex;margin-left:auto}
+.pg h2{font-size:clamp(36px,4vw,50px);margin:28px 0 24px}
+.pg p,.pg li{font-size:16px;line-height:1.75;color:var(--mut);font-weight:300}
+.pg p{margin:0 0 16px}
+.pg ul{margin:0 0 20px;padding-left:20px;display:grid;gap:8px}
+.pg b{color:var(--ink);font-weight:500}
+.pg a{color:var(--acc);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:860px){.v-trust{grid-template-columns:1fr 1fr}.v-store{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.pg{transition:none}}
 </style>
 </head>
 <body>
@@ -370,12 +400,12 @@ svg.ic{display:block;width:100%;height:100%;overflow:visible}
 
 
 <main class="site s-verde" id="site">
-  <div class="ann"><span class="is">Enviamos para todo Brasil</span><span>Joias para todos os momentos</span><span>Moissanite, prata 925, semijoias e aço inox</span></div>
+  <div class="ann"><span class="is">Frete grátis acima de R$&nbsp;199</span><span>7% de desconto no Pix</span><span>Compras até 15h saem no mesmo dia</span><span>Garantia de 1 ano em todas as peças</span></div>
   <header class="hd">
     <div class="bar wrap">
       <a class="logo" href="#" aria-label="Duquesa Semi Joias, início"><svg class="lg" viewBox="312.0 392.9 1291.9 295.7" role="img" aria-label="Duquesa Semi Joias" fill="currentColor"><use class="lv" href="#f-lv"/><use class="sp sp0" href="#f-s0"/><use class="sp sp1" href="#f-s1"/><use class="sp sp2" href="#f-s2"/><use class="sp sp3" href="#f-s3"/><use class="wd" href="#f-wd"/></svg></a>
       <nav class="nav" aria-label="Principal"><a class="ul" href="#">Novidades</a><a class="ul" href="#">Moissanite</a><a class="ul" href="#">Prata 925</a><a class="ul" href="#">Semijoias</a><a class="ul" href="#">Aço inox</a><a class="ul" href="#">Presentes</a></nav>
-      <div class="acts"><button class="ico" type="button" aria-label="Buscar"><svg><use href="#i-search"/></svg></button><button class="ico" type="button" aria-label="Minha conta"><svg><use href="#i-user"/></svg></button><button class="ico bag" type="button" aria-label="Sacola"><svg><use href="#i-bag"/></svg><span class="bag-n">0</span></button><button class="ico menu" type="button" aria-label="Abrir menu"><svg><use href="#i-menu"/></svg></button></div>
+      <div class="acts"><a class="ico" href="https://www.instagram.com/duqsaa_" target="_blank" rel="noopener" aria-label="Instagram da Duquesa"><svg><use href="#i-ig"/></svg></a><button class="ico menu" type="button" aria-label="Abrir menu"><svg><use href="#i-menu"/></svg></button></div>
     </div>
   </header>
 
@@ -385,7 +415,7 @@ svg.ic{display:block;width:100%;height:100%;overflow:visible}
     <div class="tx wrap">
       <h1 class="dsp"><span class="ln"><span style="--i:0">Ouro, prata</span></span><span class="ln"><span style="--i:1">e o brilho da</span></span><span class="ln"><span style="--i:2">moissanite.</span></span></h1>
       <p class="lead fi" style="--i:2">Correntes cartier, figaro e elo oval que atravessam estações, para usar sozinhas ou em camadas.</p>
-      <div class="cta fi" style="--i:3"><a class="btn" href="#">Explorar correntes <svg><use href="#i-ar"/></svg></a><a class="lnk" href="#" style="color:#EEF0EA"><span>Ver novidades</span><svg><use href="#i-ar"/></svg></a></div>
+      <div class="cta fi" style="--i:3"><a class="btn" href="https://ig.me/m/duqsaa_" target="_blank" rel="noopener">Comprar pelo Instagram <svg><use href="#i-ar"/></svg></a><a class="lnk" href="#destaque" style="color:#EEF0EA"><span>Ver destaques</span><svg><use href="#i-ar"/></svg></a></div>
     </div>
     <div class="v-scroll fi" style="--i:5" aria-hidden="true">Role<i></i></div>
   </section>
@@ -403,10 +433,20 @@ svg.ic{display:block;width:100%;height:100%;overflow:visible}
     </div>
   </section>
 
-  <section style="padding-bottom:clamp(80px,10vw,150px)">
+  <section id="destaque" style="padding-bottom:clamp(80px,10vw,150px)">
     <div class="wrap sec-h rv"><h2 class="dsp">Em destaque</h2><div class="rail-ctl"><button class="ico" type="button" data-rail="-1" aria-label="Anterior"><svg><use href="#i-al"/></svg></button><button class="ico" type="button" data-rail="1" aria-label="Próximo"><svg><use href="#i-ar"/></svg></button></div></div>
     <div class="rail" data-grid="all" tabindex="0" aria-label="Produtos em destaque"></div>
     <div class="wrap"><div class="rail-bar"><i></i></div><p class="note">Produtos, nomes e preços ilustrativos.</p></div>
+  </section>
+
+  <section class="wrap" style="padding-bottom:clamp(80px,10vw,150px)">
+    <div class="v-trust">
+      <div class="rv" style="--d:0"><svg><use href="#i-ok"/></svg><b>Garantia de 1 ano</b><span>Em todas as peças, da moissanite ao aço inox.</span></div>
+      <div class="rv" style="--d:1"><svg><use href="#i-spk"/></svg><b>Hipoalergênicas</b><span>Todas as peças são hipoalergênicas.</span></div>
+      <div class="rv" style="--d:2"><svg><use href="#i-truck"/></svg><b>Envio no mesmo dia</b><span>Compras até 15h são postadas no mesmo dia.</span></div>
+      <div class="rv" style="--d:3"><svg><use href="#i-gift"/></svg><b>Troca em 7 dias</b><span>Prazo de 7 dias para troca.</span></div>
+    </div>
+    <p class="v-trust-n rv">7% de desconto no Pix · Frete grátis acima de R$&nbsp;199 · Correios e Jadlog para todo o Brasil</p>
   </section>
 
   <section class="wrap v-split" style="padding-bottom:clamp(80px,10vw,150px)">
@@ -414,8 +454,8 @@ svg.ic{display:block;width:100%;height:100%;overflow:visible}
     <div>
       <p class="k rv">PRATA 925</p>
       <h2 class="dsp rv">Brilho frio, desenho atemporal.</h2>
-      <p class="lead rv">Prata de lei com acabamento polido, em correntes, anéis e brincos que combinam com tudo, do jeans ao vestido de festa.</p>
-      <div class="rv"><a class="btn" href="#">Ver prata 925 <svg><use href="#i-ar"/></svg></a></div>
+      <p class="lead rv">Prata de lei certificada, com acabamento polido, em correntes, anéis e brincos que combinam com tudo, do jeans ao vestido de festa.</p>
+      <div class="rv"><a class="btn" href="https://ig.me/m/duqsaa_" target="_blank" rel="noopener">Comprar prata 925 <svg><use href="#i-ar"/></svg></a></div>
     </div>
   </section>
 
@@ -425,8 +465,8 @@ svg.ic{display:block;width:100%;height:100%;overflow:visible}
       <p class="k rv">MOISSANITE</p>
       <h2 class="dsp rv">Mais luz que um diamante.</h2>
       <div class="v-num rv"><div><b>2,65</b><span>índice de refração</span></div><div><b>9,25</b><span>dureza Mohs</span></div></div>
-      <p class="lead rv">A moissanite devolve mais luz que o diamante (cerca de 2,42) e aguenta a rotina. Solitários, pontos de luz e brincos para usar todos os dias.</p>
-      <div class="rv" style="margin-top:30px"><a class="btn" href="#">Ver moissanite <svg><use href="#i-ar"/></svg></a></div>
+      <p class="lead rv">A moissanite devolve mais luz que o diamante (cerca de 2,42) e aguenta a rotina. Pedras certificadas em solitários, pontos de luz e brincos para usar todos os dias.</p>
+      <div class="rv" style="margin-top:30px"><a class="btn" href="https://ig.me/m/duqsaa_" target="_blank" rel="noopener">Comprar moissanite <svg><use href="#i-ar"/></svg></a></div>
     </div>
   </section>
 
@@ -435,7 +475,7 @@ svg.ic{display:block;width:100%;height:100%;overflow:visible}
     <div class="tx">
       <blockquote class="rv">Joias para todos os momentos.</blockquote>
       <p class="lead rv">Peças pensadas para durar e para serem lembradas, do primeiro uso ao presente que passa de mão em mão.</p>
-      <div class="rv"><a class="lnk" href="#"><span>Conheça a Duquesa</span><svg><use href="#i-ar"/></svg></a></div>
+      <div class="rv"><a class="lnk" href="#sobre" data-pg="sobre"><span>Conheça a Duquesa</span><svg><use href="#i-ar"/></svg></a></div>
     </div>
   </section>
 
@@ -444,11 +484,26 @@ svg.ic{display:block;width:100%;height:100%;overflow:visible}
     <div class="tx">
       <h2 class="dsp rv">Presenteie com significado.</h2>
       <p class="lead rv">Embalagem Duquesa e cartão escrito por você, com envio para todo Brasil.</p>
-      <div class="rv"><a class="btn" href="#">Escolher um presente <svg><use href="#i-ar"/></svg></a></div>
+      <div class="rv"><a class="btn" href="https://ig.me/m/duqsaa_" target="_blank" rel="noopener">Escolher um presente <svg><use href="#i-ar"/></svg></a></div>
     </div>
   </section>
 
-  <section class="sec wrap">
+  <section class="sec wrap v-store">
+    <div>
+      <p class="k rv">LOJA FÍSICA</p>
+      <h2 class="dsp rv">Visite a Duquesa em Agudos.</h2>
+      <p class="lead rv">Venha ver as peças de perto. Em Agudos, também fazemos entrega local e você pode retirar a compra na loja.</p>
+      <div class="rv" style="margin-top:30px"><a class="btn" href="https://wa.me/5514991831433" target="_blank" rel="noopener">Falar no WhatsApp <svg><use href="#i-ar"/></svg></a></div>
+    </div>
+    <dl class="rv">
+      <div><dt>Endereço</dt><dd>Agudos, SP</dd></div>
+      <div><dt>Segunda a sexta</dt><dd>9h às 18h</dd></div>
+      <div><dt>Sábado</dt><dd>9h às 17h</dd></div>
+      <div><dt>WhatsApp</dt><dd><a href="https://wa.me/5514991831433" target="_blank" rel="noopener">(14) 99183-1433</a></dd></div>
+    </dl>
+  </section>
+
+  <section class="sec wrap" style="padding-top:0">
     <div class="sec-h rv"><h2 class="dsp">@duqsaa_</h2><a class="lnk" href="https://www.instagram.com/duqsaa_" target="_blank" rel="noopener"><span>41,7 mil seguidores</span><svg><use href="#i-ne"/></svg></a></div>
     <div class="ig" data-ig></div>
   </section>
@@ -459,11 +514,12 @@ svg.ic{display:block;width:100%;height:100%;overflow:visible}
     <form class="rv" data-nl><label class="vh" for="v-mail">Seu e-mail</label><input id="v-mail" type="email" placeholder="Seu e-mail" required autocomplete="email"><button type="submit">Quero receber <svg><use href="#i-ar"/></svg></button></form>
   </section>
   <footer class="ft"><div class="wrap"><div class="ft-g">
-<div><a class="logo" href="#" aria-label="Duquesa Semi Joias"><svg class="lg" viewBox="312.0 392.9 1291.9 295.7" role="img" aria-label="Duquesa Semi Joias" fill="currentColor"><use class="lv" href="#f-lv"/><use class="sp sp0" href="#f-s0"/><use class="sp sp1" href="#f-s1"/><use class="sp sp2" href="#f-s2"/><use class="sp sp3" href="#f-s3"/><use class="wd" href="#f-wd"/></svg></a><p style="margin-top:22px;max-width:22em;opacity:.85">Joias e semijoias para todos os momentos. Enviamos para todo Brasil.</p><a class="lnk" href="https://www.instagram.com/duqsaa_" target="_blank" rel="noopener" style="margin-top:8px"><svg><use href="#i-ig"/></svg><span>@duqsaa_</span></a></div>
+<div><a class="logo" href="#" aria-label="Duquesa Semi Joias"><svg class="lg" viewBox="312.0 392.9 1291.9 295.7" role="img" aria-label="Duquesa Semi Joias" fill="currentColor"><use class="lv" href="#f-lv"/><use class="sp sp0" href="#f-s0"/><use class="sp sp1" href="#f-s1"/><use class="sp sp2" href="#f-s2"/><use class="sp sp3" href="#f-s3"/><use class="wd" href="#f-wd"/></svg></a><p style="margin-top:22px;max-width:22em;opacity:.85">Joias e semijoias para todos os momentos. Loja em Agudos, SP, e envio para todo o Brasil.</p><a class="lnk" href="https://www.instagram.com/duqsaa_" target="_blank" rel="noopener" style="margin-top:8px"><svg><use href="#i-ig"/></svg><span>@duqsaa_</span></a></div>
 <div><h4>LOJA</h4><ul><li><a href="#">Moissanite</a></li><li><a href="#">Prata 925</a></li><li><a href="#">Semijoias</a></li><li><a href="#">Aço inox</a></li><li><a href="#">Presentes</a></li></ul></div>
-<div><h4>AJUDA</h4><ul><li><a href="#">Entregas e prazos</a></li><li><a href="#">Trocas e devoluções</a></li><li><a href="#">Cuidados com as joias</a></li><li><a href="#">Guia de medidas</a></li></ul></div>
-<div><h4>DUQUESA</h4><ul><li><a href="#">Sobre a marca</a></li><li><a href="#">Atendimento</a></li><li><a href="https://www.instagram.com/duqsaa_" target="_blank" rel="noopener">Instagram</a></li></ul></div>
-</div><div class="ft-b"><span>© 2026 Duquesa Semi Joias</span><button class="lnk" type="button" data-replay><span>Rever a abertura</span><svg><use href="#i-ar"/></svg></button><span>Proposta de site, com produtos e preços ilustrativos</span></div></div></footer>
+<div><h4>AJUDA</h4><ul><li><a href="#entregas" data-pg="entregas">Entregas e prazos</a></li><li><a href="#trocas" data-pg="trocas">Trocas e devoluções</a></li><li><a href="#cuidados" data-pg="cuidados">Cuidados com as joias</a></li><li><a href="#medidas" data-pg="medidas">Guia de medidas</a></li></ul></div>
+<div><h4>DUQUESA</h4><ul><li><a href="#sobre" data-pg="sobre">Sobre a marca</a></li><li><a href="#atendimento" data-pg="atendimento">Atendimento</a></li><li><a href="https://wa.me/5514991831433" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="https://www.instagram.com/duqsaa_" target="_blank" rel="noopener">Instagram</a></li></ul></div>
+</div><div class="ft-b"><span>© 2026 Duquesa Semijoias · CNPJ 42.818.488/0001-09</span><button class="lnk" type="button" data-replay><span>Rever a abertura</span><svg><use href="#i-ar"/></svg></button><span>Vitrine com produtos e preços ilustrativos</span></div></div></footer>
+  <dialog class="pg" aria-labelledby="pg-t"><div class="pg-in"><button class="ico pg-x" type="button" aria-label="Fechar"><svg><use href="#i-x"/></svg></button><div class="pg-c"></div></div></dialog>
 </main>
 
 <nav class="drw" aria-label="Menu" aria-hidden="true"><button class="ico" type="button" data-close aria-label="Fechar menu"><svg><use href="#i-x"/></svg></button><span style="height:20px"></span><a href="#">Novidades</a><a href="#">Moissanite</a><a href="#">Prata 925</a><a href="#">Semijoias</a><a href="#">Aço inox</a><a href="#">Presentes</a></nav>
@@ -489,20 +545,36 @@ const P=[
  {n:'Corrente Cartier',m:'Prata 925',p:199,i:'p-colar-prata'}
 ];
 const L=[
- {n:'Moissanite',d:'Solitários, pontos de luz e brincos com o brilho mais intenso.',h:'h-oliva-anel'},
- {n:'Prata 925',d:'Prata de lei em correntes, anéis e brincos para todos os dias.',h:'h-oliva-prata'},
- {n:'Semijoias',d:'Banho dourado em argolas, colares e anéis para compor camadas.',h:'h-marfim-argolas'},
+ {n:'Moissanite',d:'Pedras certificadas em solitários, pontos de luz e brincos.',h:'h-oliva-anel'},
+ {n:'Prata 925',d:'Prata de lei certificada em correntes, anéis e brincos.',h:'h-oliva-prata'},
+ {n:'Semijoias',d:'Banho de ouro 18k com 10 milésimos, em argolas, colares e anéis.',h:'h-marfim-argolas'},
  {n:'Aço inox',d:'Peças resistentes, que não escurecem, para usar sem pensar.',h:'h-oliva-correntes'}
 ];
 const IG=['h-oliva-correntes','p-solitaire','h-marfim-argolas','h-verde-gotas','h-areia-presente','h-oliva-prata'];
 
 const site=$('#site');
-const card=(p,i)=>`<article class="pc rv" style="--d:${i%4}"><div class="pc-ph"><img src="img/${p.i}.webp" alt="${esc(p.n)}, ${esc(p.m)}" loading="lazy" width="720" height="900"><button class="pc-add" type="button" data-add="${esc(p.n)}">Adicionar à sacola</button></div><div class="pc-tx"><h3>${esc(p.n)}</h3><p class="pc-p">${fmt(p.p)}</p><p class="pc-m">${esc(p.m)}</p></div></article>`;
+const card=(p,i)=>`<article class="pc rv" style="--d:${i%4}"><div class="pc-ph"><img src="img/${p.i}.webp" alt="${esc(p.n)}, ${esc(p.m)}" loading="lazy" width="720" height="900"><a class="pc-add ig" href="https://ig.me/m/duqsaa_" target="_blank" rel="noopener" aria-label="Comprar ${esc(p.n)} pelo Instagram">Comprar pelo Instagram</a></div><div class="pc-tx"><h3>${esc(p.n)}</h3><p class="pc-p">${fmt(p.p)}</p><p class="pc-m">${esc(p.m)}</p></div></article>`;
 $('[data-grid="all"]').innerHTML=P.map(card).join('');
 $('[data-lines]').innerHTML=L.map((c,i)=>`<a href="#" class="rv" style="--d:${i}" data-img="${c.h}"><img class="th" src="img/${c.h}.webp" alt="" loading="lazy"><h3>${esc(c.n)}</h3><p>${esc(c.d)}</p><svg class="ar"><use href="#i-ne"/></svg></a>`).join('');
 $('.v-float').innerHTML=L.map((c,i)=>`<img src="img/${c.h}.webp" alt="" data-k="${c.h}"${i?' loading="lazy"':' class="on"'}>`).join('');
 $('[data-ig]').innerHTML=IG.map((k,i)=>`<a class="rv" style="--d:${i}" href="https://www.instagram.com/duqsaa_" target="_blank" rel="noopener" aria-label="Publicação no Instagram"><img src="img/${k}.webp" alt="" loading="lazy"><svg><use href="#i-ig"/></svg></a>`).join('');
 $$('[data-words]').forEach(p=>{p.innerHTML=p.textContent.split(' ').map(w=>`<span class="w">${esc(w)}</span>`).join(' ')});
+
+/* páginas de ajuda (respostas do Tiago, dez/2026) */
+const WA='https://wa.me/5514991831433',IGD='https://ig.me/m/duqsaa_';
+const PG={
+ entregas:['Entregas e prazos',`<p>Os pedidos saem de Agudos, SP, pelos Correios e pela Jadlog, para todo o Brasil.</p><ul><li>Compras feitas até as 15h são postadas no mesmo dia.</li><li>Frete grátis em compras acima de R$&nbsp;199.</li><li>Em Agudos, fazemos entrega local e você pode retirar na loja.</li></ul><p>O prazo de entrega depende da região e da transportadora. Fale com a gente para saber o prazo até a sua cidade.</p>`],
+ trocas:['Trocas e devoluções',`<ul><li>Você tem 7 dias, a partir do recebimento, para pedir a troca.</li><li>Compras feitas pela internet podem ser devolvidas em até 7 dias, com reembolso, como prevê o Código de Defesa do Consumidor.</li><li>Todas as peças têm garantia de 1 ano.</li></ul><p>Para trocar ou devolver, fale com o atendimento pelo WhatsApp.</p>`],
+ cuidados:['Cuidados com as joias',`<p>As peças Duquesa pedem os mesmos cuidados de qualquer semijoia:</p><ul><li>Evite contato com perfume: aplique antes de colocar as peças.</li><li>Tire as peças antes de entrar no mar.</li><li>Guarde cada peça separada, em local seco.</li><li>Limpe com uma flanela macia.</li></ul>`],
+ medidas:['Guia de medidas',`<ul><li>Anéis do aro 10 ao 30.</li><li>Alianças em todos os tamanhos, também sob medida.</li><li>Correntes de 30 cm a 70 cm.</li></ul><p>Não sabe o tamanho do seu anel? Temos um vídeo que mostra como medir. Peça pelo WhatsApp.</p>`],
+ sobre:['Sobre a marca',`<p>A Duquesa nasceu vendendo pela internet, antes mesmo de ter esse nome. Depois vieram as revendedoras e a loja física em Agudos, SP, que hoje é ponto de venda e de troca de maletas das revendedoras.</p><p>Escolhemos o nome Duquesa porque queríamos sair do comum e transmitir sofisticação e qualidade.</p><p>Nossa promessa é qualidade e cuidado da pré-venda ao pós-venda, com garantia em todas as peças.</p>`],
+ atendimento:['Atendimento',`<ul><li><b>Compras:</b> pelo Instagram <a href="${IGD}" target="_blank" rel="noopener">@duqsaa_</a>.</li><li><b>WhatsApp:</b> <a href="${WA}" target="_blank" rel="noopener">(14) 99183-1433</a>. Respondemos em poucos minutos no horário de atendimento.</li><li><b>E-mail:</b> <a href="mailto:comercialduqsa@gmail.com">comercialduqsa@gmail.com</a></li><li><b>Loja em Agudos, SP:</b> segunda a sexta, das 9h às 18h; sábado, das 9h às 17h.</li><li><b>Pagamento:</b> Pix com 7% de desconto.</li></ul>`]
+};
+const pg=$('.pg');
+const openPg=k=>{const d=PG[k];if(!d)return;$('.pg-c',pg).innerHTML=`<h2 class="dsp" id="pg-t">${d[0]}</h2>${d[1]}`;pg.showModal();$('.pg-in',pg).scrollTop=0};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-pg]');if(a){e.preventDefault();openPg(a.dataset.pg)}});
+$('.pg-x',pg).addEventListener('click',()=>pg.close());
+pg.addEventListener('click',e=>{if(e.target===pg)pg.close()});
 
 /* revelar ao rolar */
 let io=null;
