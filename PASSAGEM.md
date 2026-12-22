@@ -24,34 +24,20 @@ Documento para quem continua este projeto. Escrito ao fim da conversa na nuvem q
 - **Site publicado:** Cloudflare **Worker** `duquesa`, no endereço https://duquesa.aldonetorv.workers.dev
 - **Arquivos publicados:** tudo que vai ao ar está em `public/`. Não há etapa de build. O `wrangler.jsonc` aponta para `./public`.
 
-## 3. Problema em aberto (prioridade)
+## 3. Publicação automática (resolvido em 22/12/2026)
 
-**O Worker não atualiza com os envios ao GitHub.** Situação conferida em 22/12/2026:
-
-- O site no ar é **exatamente o primeiro commit** (`ccc06b1`), anterior ao vídeo 3D. Por isso o cliente "vê o antigo".
-- `/media/abertura.mp4` e `/media/abertura-2.mp4` respondem 404 no site publicado.
-- O GitHub não mostra **nenhum** registro da Cloudflare em nenhum commit: nenhum check run, status ou deployment. Os únicos check suites são de outros apps (render, claude, expo).
-- Conclusão: o Worker foi publicado uma vez e **não está ligado ao repositório para publicar a cada envio**.
-
-**Como resolver** (no painel da Cloudflare, com o login do cliente):
-
-1. Abra **Workers & Pages → `duquesa` → Settings → Build**.
-2. Em Git repository, clique em **Connect** e escolha `aldonetorv-creator/duquesa`.
-   - Se o GitHub pedir permissão para o app "Cloudflare Workers and Pages", libere o repositório `duquesa`.
-   - Essa permissão fica em GitHub → Settings → Applications → Cloudflare Workers and Pages → Configure.
-3. Configure assim:
-   - Branch de produção: `main`
-   - Build command: vazio
-   - Deploy command: `npx wrangler deploy`
-   - Root directory: `/`
-4. O `name` no `wrangler.jsonc` é `duquesa`, igual ao nome do Worker. O Workers Builds exige que sejam iguais.
-5. Publique o commit mais recente da `main`. Se não houver botão para isso, um novo `git push` dispara o build.
-
-**Como conferir que deu certo:**
-
-- O código da página publicada deve conter `abertura-2.mp4`.
-- `https://duquesa.aldonetorv.workers.dev/media/abertura-2.mp4` deve responder 200, com 596.891 bytes.
-- No GitHub, o commit deve ganhar um check da Cloudflare.
+- **O problema:** o Worker ficou preso no primeiro commit (`ccc06b1`), porque não estava ligado ao GitHub. O cliente via "o vídeo antigo".
+- **A correção:** o repositório foi conectado em **Workers & Pages → `duquesa` → Settings → Build**:
+  - branch de produção `main`
+  - build command vazio
+  - deploy command `npx wrangler deploy`
+  - root directory `/`
+- **Confirmação:** o commit `9f6e848` gerou o check **"Workers Builds: duquesa" com sucesso**, e o site passou a servir `abertura-2.mp4` (200).
+- **Daqui em diante, cada `git push` na `main` publica sozinho.**
+- **Como conferir uma publicação:**
+  - o commit ganha o check "Workers Builds: duquesa" no GitHub;
+  - o código da página publicada mostra a mudança.
+- **Atenção:** o `name` no `wrangler.jsonc` (`duquesa`) precisa continuar igual ao nome do Worker.
 
 ## 4. Estrutura do repositório
 
