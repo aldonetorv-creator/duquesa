@@ -218,10 +218,41 @@ svg.ic{display:block;width:100%;height:100%;overflow:visible}
 .v-lines a:hover svg.ar{transform:rotate(45deg)}
 .v-lines .th{display:none}
 .v-wrap{display:grid;grid-template-columns:minmax(0,1fr) clamp(260px,27vw,390px);gap:clamp(40px,5.5vw,90px);align-items:start}
-.v-float{position:sticky;top:clamp(90px,14vh,150px);aspect-ratio:4/5;overflow:hidden;background:#263D2E}
-.v-float img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s var(--ease)}
-.v-float img.on{opacity:1}
-@media (hover:none),(max-width:860px){.v-wrap{display:block}.v-float{display:none}.v-lines a{grid-template-columns:88px minmax(0,1fr) auto}.v-lines .th{display:block;width:88px;aspect-ratio:4/5;object-fit:cover;background:var(--tile)}.v-lines p{grid-column:2}.v-lines h3{grid-column:2;grid-row:1}.v-lines .th{grid-row:1/3}.v-lines svg.ar{grid-column:3;grid-row:1/3}}
+.v-side{position:sticky;top:clamp(90px,14vh,150px)}
+.v-float{position:relative;aspect-ratio:4/5;overflow:hidden;background:#263D2E}
+.v-float img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;clip-path:inset(100% 0 0 0);transform:scale(1.14);transition:clip-path 1.25s var(--ease2),transform 2.6s var(--ease)}
+.v-float img.on{z-index:2;clip-path:inset(0);transform:scale(1)}
+.v-float img.was{z-index:1;clip-path:inset(0);transform:scale(1)}
+.v-float::after{content:"";position:absolute;inset:14px;border:1px solid rgba(216,192,142,.38);z-index:3;pointer-events:none}
+.v-cap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 16px;margin-top:20px}
+.v-cap .c{font-size:12px;letter-spacing:.16em;color:#D8C08E}
+.v-cap .t{font-family:var(--dsp);font-size:26px;line-height:1.1}
+.v-cap i{flex:0 0 100%;height:1px;background:var(--line);position:relative;overflow:hidden;margin-top:6px}
+.v-cap i::after{content:"";position:absolute;inset:0;background:#D8C08E;transform:scaleX(0);transform-origin:left}
+.v-cap i.run::after{animation:vbar 4.8s linear forwards}
+@keyframes vbar{to{transform:scaleX(1)}}
+.v-lines a{border-bottom:0}
+.v-lines a::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--line);transform-origin:left}
+.v-lines a::before{z-index:1}
+.v-lines h3{display:flex;align-items:baseline;gap:18px}
+.v-lines .n{font-family:Poppins,system-ui,sans-serif;font-size:12px;letter-spacing:.16em;color:#D8C08E;transform:translateY(-.2em)}
+.v-lines .m{display:inline-block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
+.v-lines .m>span{display:inline-block}
+.js .v-lines a.rv{opacity:1;transform:none;transition:opacity .9s var(--ease)}
+.js .v-lines a.rv::after{transform:scaleX(0);transition:transform 1.6s var(--ease2) calc(var(--d,0)*130ms)}
+.js .v-lines a.rv .m>span{transform:translateY(110%);transition:transform 1.3s var(--ease2) calc(var(--d,0)*130ms + 120ms)}
+.js .v-lines a.rv .n,.js .v-lines a.rv svg.ar{opacity:0;transition:opacity 1.2s var(--ease) calc(var(--d,0)*130ms + 500ms),transform .8s var(--ease)}
+.js .v-lines a.rv p{opacity:0;transform:translateY(14px);transition:opacity 1.2s var(--ease) calc(var(--d,0)*130ms + 380ms),transform 1.2s var(--ease) calc(var(--d,0)*130ms + 380ms)}
+.js .v-lines a.rv.in::after,.js .v-lines a.rv.in .m>span,.js .v-lines a.rv.in p{transform:none}
+.js .v-lines a.rv.in .n,.js .v-lines a.rv.in svg.ar,.js .v-lines a.rv.in p{opacity:1}
+@media (hover:hover) and (min-width:861px){
+.js .v-lines.has-act a.rv:not(.act){opacity:.4}
+.v-lines a.act::before{transform:scaleX(1)}
+.v-lines a.act h3{transform:translateX(18px);color:#D8C08E}
+.js .v-lines a.rv.in.act svg.ar{transform:rotate(45deg)}
+}
+@media (prefers-reduced-motion:reduce){.js .v-lines a.rv::after,.js .v-lines a.rv .m>span,.js .v-lines a.rv p{transform:none!important;transition:none!important}.js .v-lines a.rv .n,.js .v-lines a.rv svg.ar,.js .v-lines a.rv p{opacity:1!important}.v-float img{transition:none}}
+@media (hover:none),(max-width:860px){.v-wrap{display:block}.v-side,.v-float,.v-lines .n{display:none}.v-lines a{grid-template-columns:88px minmax(0,1fr) auto}.v-lines .th{display:block;width:88px;aspect-ratio:4/5;object-fit:cover;background:var(--tile)}.v-lines p{grid-column:2}.v-lines h3{grid-column:2;grid-row:1}.v-lines .th{grid-row:1/3}.v-lines svg.ar{grid-column:3;grid-row:1/3}}
 .rail{--rp:max(20px,calc((100% - 1320px)/2 + 4.2vw));display:grid;grid-auto-flow:column;grid-auto-columns:clamp(230px,24vw,330px);gap:clamp(14px,1.8vw,26px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:6px;scroll-padding-inline:var(--rp);padding-inline:var(--rp)}
 .rail::-webkit-scrollbar{display:none}
 .rail>*{scroll-snap-align:start}
@@ -430,7 +461,7 @@ a.pc-add{display:flex;align-items:center;justify-content:center}
     <div class="sec-h rv"><h2 class="dsp">As linhas</h2><p class="sm v-hint">Passe o cursor para ver cada linha.</p></div>
     <div class="v-wrap">
       <div class="v-lines" data-lines></div>
-      <div class="v-float rv" aria-hidden="true"></div>
+      <div class="v-side rv" aria-hidden="true"><div class="v-float"></div><div class="v-cap"><span class="c">01 / 04</span><span class="t">Moissanite</span><i></i></div></div>
     </div>
   </section>
 
@@ -556,8 +587,8 @@ const IG=['h-oliva-correntes','p-solitaire','h-marfim-argolas','h-verde-gotas','
 const site=$('#site');
 const card=(p,i)=>`<article class="pc rv" style="--d:${i%4}"><div class="pc-ph"><img src="img/${p.i}.webp" alt="${esc(p.n)}, ${esc(p.m)}" loading="lazy" width="720" height="900"><a class="pc-add ig" href="https://ig.me/m/duqsaa_" target="_blank" rel="noopener" aria-label="Comprar ${esc(p.n)} pelo Instagram">Comprar pelo Instagram</a></div><div class="pc-tx"><h3>${esc(p.n)}</h3><p class="pc-p">${fmt(p.p)}</p><p class="pc-m">${esc(p.m)}</p></div></article>`;
 $('[data-grid="all"]').innerHTML=P.map(card).join('');
-$('[data-lines]').innerHTML=L.map((c,i)=>`<a href="#" class="rv" style="--d:${i}" data-img="${c.h}"><img class="th" src="img/${c.h}.webp" alt="" loading="lazy"><h3>${esc(c.n)}</h3><p>${esc(c.d)}</p><svg class="ar"><use href="#i-ne"/></svg></a>`).join('');
-$('.v-float').innerHTML=L.map((c,i)=>`<img src="img/${c.h}.webp" alt="" data-k="${c.h}"${i?' loading="lazy"':' class="on"'}>`).join('');
+$('[data-lines]').innerHTML=L.map((c,i)=>`<a href="#" class="rv" style="--d:${i}" data-img="${c.h}"><img class="th" src="img/${c.h}.webp" alt="" loading="lazy"><h3><span class="n">0${i+1}</span><span class="m"><span>${esc(c.n)}</span></span></h3><p>${esc(c.d)}</p><svg class="ar"><use href="#i-ne"/></svg></a>`).join('');
+$('.v-float').innerHTML=L.map((c,i)=>`<img src="img/${c.h}.webp" alt="" data-k="${c.h}"${i?'':' class="on"'}>`).join('');
 $('[data-ig]').innerHTML=IG.map((k,i)=>`<a class="rv" style="--d:${i}" href="https://www.instagram.com/duqsaa_" target="_blank" rel="noopener" aria-label="Publicação no Instagram"><img src="img/${k}.webp" alt="" loading="lazy"><svg><use href="#i-ig"/></svg></a>`).join('');
 $$('[data-words]').forEach(p=>{p.innerHTML=p.textContent.split(' ').map(w=>`<span class="w">${esc(w)}</span>`).join(' ')});
 
@@ -608,12 +639,32 @@ addEventListener('resize',onScroll);
 const spot=$('[data-spot]');
 spot.addEventListener('pointermove',e=>{if(RM.matches)return;const r=spot.getBoundingClientRect();spot.style.setProperty('--x',((e.clientX-r.left)/r.width*100).toFixed(1)+'%');spot.style.setProperty('--y',((e.clientY-r.top)/r.height*100).toFixed(1)+'%')});
 
-/* lista das linhas: o quadro ao lado mostra a foto da linha sob o cursor */
-const fl=$('.v-float');
-$$('[data-lines] a').forEach(a=>{
-  const show=()=>$$('img',fl).forEach(i=>i.classList.toggle('on',i.dataset.k===a.dataset.img));
-  a.addEventListener('pointerenter',show);a.addEventListener('focus',show);
+/* lista das linhas: a linha ativa acende, a foto entra de baixo para cima
+   e, sem o cursor em cima, as linhas se alternam sozinhas devagar */
+const fl=$('.v-float'),lst=$('[data-lines]'),rows=$$('a',lst),cap=$('.v-cap'),capBar=$('i',cap);
+const AUTO=4800,DESK=matchMedia('(hover:hover) and (min-width:861px)');
+let cur=-1,autoT=0,hov=false,vis=false;
+const setLine=i=>{
+  if(i===cur)return;
+  $$('img',fl).forEach((x,k)=>{x.classList.toggle('was',k===cur);x.classList.toggle('on',k===i)});
+  rows.forEach((r,k)=>r.classList.toggle('act',k===i));
+  cur=i;
+  $('.c',cap).textContent=`0${i+1} / 0${rows.length}`;$('.t',cap).textContent=L[i].n;
+  if(!RM.matches&&cap.animate)$('.t',cap).animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:800,easing:'cubic-bezier(.22,.61,.12,1)'});
+};
+const tickLine=()=>{
+  clearTimeout(autoT);capBar.classList.remove('run');
+  if(hov||!vis||RM.matches||!DESK.matches)return;
+  void capBar.offsetWidth;capBar.classList.add('run');
+  autoT=setTimeout(()=>{setLine((cur+1)%rows.length);tickLine()},AUTO);
+};
+rows.forEach((a,k)=>{
+  a.addEventListener('pointerenter',()=>{hov=true;setLine(k);tickLine()});
+  a.addEventListener('focus',()=>setLine(k));
 });
+lst.addEventListener('pointerleave',()=>{hov=false;tickLine()});
+if('IntersectionObserver' in window)new IntersectionObserver(es=>{vis=es[0].isIntersecting;tickLine()},{threshold:.35}).observe($('.v-wrap'));
+lst.classList.add('has-act');setLine(0);
 
 /* vitrine com rolagem lateral */
 const rail=$('.rail'),rb=$('.rail-bar i');
