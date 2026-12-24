@@ -349,6 +349,21 @@ svg.ic{display:block;width:100%;height:100%;overflow:visible}
 .intro.w .i-word{opacity:1;transform:none;-webkit-mask-position:0 0;mask-position:0 0}
 .i-tag{position:relative;margin:calc(var(--st)*.075) 0 0;white-space:nowrap;text-align:center;font:400 clamp(16px,2.3vmin,21px)/1.4 Italiana,Georgia,serif;letter-spacing:.04em;color:#AFBDB2;opacity:0;transform:translateY(8px);transition:opacity 1.6s var(--ease) .9s,transform 1.8s var(--ease) .9s}
 .intro.w .i-tag{opacity:1;transform:none}
+.i-gem{position:absolute;inset:15%;width:70%;height:70%;overflow:visible;filter:drop-shadow(0 0 18px rgba(216,192,142,.22))}
+.i-gem :is(polygon:not(.t),path){stroke-dasharray:1;stroke-dashoffset:1}
+.intro.ready .i-gem :is(polygon:not(.t),path){animation:gdraw 2.2s cubic-bezier(.65,0,.35,1) forwards}
+.intro.ready .i-gem polygon:nth-of-type(2){animation-delay:.35s}
+.intro.ready .i-gem polygon:nth-of-type(3){animation-delay:1.1s}
+.intro.ready .i-gem path{animation-delay:.8s;animation-duration:1.6s}
+.i-gem .t{opacity:0;transform-origin:32px 32px;transform:scale(.9)}
+.intro.ready .i-gem .t{animation:gfill 1.8s var(--ease) 2.1s forwards}
+@keyframes gdraw{to{stroke-dashoffset:0}}
+@keyframes gfill{to{opacity:.14;transform:none}}
+.v-say .gem :is(polygon:not(.t),path){stroke-dasharray:1;stroke-dashoffset:0}
+.js .v-say .gem :is(polygon:not(.t),path){stroke-dashoffset:1}
+.js .v-say .ic.rv.in .gem :is(polygon:not(.t),path){animation:gdraw 2s cubic-bezier(.65,0,.35,1) forwards}
+.js .v-say .ic.rv.in .gem path{animation-delay:.5s}
+@media (prefers-reduced-motion:reduce){.js .v-say .gem :is(polygon:not(.t),path),.i-gem :is(polygon:not(.t),path){stroke-dashoffset:0!important;animation:none!important}.i-gem .t{opacity:.14;transform:none;animation:none}}
 .i-skip{position:fixed;top:max(18px,env(safe-area-inset-top));right:max(18px,env(safe-area-inset-right));display:flex;align-items:center;gap:12px;min-height:44px;padding:0 7px 0 18px;border:1px solid rgba(238,240,234,.2);border-radius:999px;background:rgba(8,18,12,.4);color:#E6EAE3;font:400 13px/1 Poppins,system-ui,sans-serif;letter-spacing:.03em;opacity:0;transition:opacity .9s var(--ease) .5s,border-color .4s,background .4s}
 .intro.ready .i-skip{opacity:1}
 .i-skip:hover{border-color:rgba(238,240,234,.55);background:rgba(238,240,234,.07)}
@@ -397,15 +412,14 @@ a.pc-add{display:flex;align-items:center;justify-content:center}
 <div class="intro" role="region" aria-label="Abertura">
   <div class="i-stage" aria-hidden="true">
     <div class="i-media">
-    <video class="i-v" muted playsinline preload="auto" disablepictureinpicture disableremoteplayback tabindex="-1"><source src="media/abertura-2.mp4" type="video/mp4"></video>
-    <img class="i-still" src="media/abertura-2.webp" alt="" width="960" height="960">
+    <svg class="i-gem" viewBox="-8 -8 80 80" fill="none" stroke="url(#gg)" stroke-width="1.1" stroke-linejoin="round"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3E3BC"/><stop offset=".5" stop-color="#CDAA6C"/><stop offset="1" stop-color="#9C7B45"/></linearGradient></defs><polygon class="t" points="26,18 38,18 46,26 46,38 38,46 26,46 18,38 18,26" fill="#D8C08E" stroke="none"/><polygon points="20,4 44,4 60,20 60,44 44,60 20,60 4,44 4,20" pathLength="1"/><polygon points="26,18 38,18 46,26 46,38 38,46 26,46 18,38 18,26" pathLength="1"/><path d="M20 4L26 18M44 4L38 18M60 20L46 26M60 44L46 38M44 60L38 46M20 60L26 46M4 44L18 38M4 20L18 26" pathLength="1"/></svg>
     </div>
     <div class="i-word"><svg viewBox="668 430 940 184">
       <defs><linearGradient id="gw" gradientUnits="userSpaceOnUse" x1="668" y1="0" x2="1608" y2="0" gradientTransform="translate(-1000 0)">
         <stop offset="0" stop-color="#CDAA6C"/><stop offset=".43" stop-color="#CDAA6C"/><stop offset=".5" stop-color="#FFF1CF"/><stop offset=".57" stop-color="#CDAA6C"/><stop offset="1" stop-color="#CDAA6C"/>
         <animateTransform id="gsheen" attributeName="gradientTransform" type="translate" from="-1000 0" to="1000 0" dur="2.6s" begin="indefinite" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".45 0 .25 1"/>
       </linearGradient></defs>
-      <use href="#f-wd" fill="url(#gw)"/>
+      <text x="1138" y="566" text-anchor="middle" fill="url(#gw)" font-family="Poppins,sans-serif" font-weight="300" font-size="104" textLength="900" lengthAdjust="spacing">DUQUESA</text>
     </svg></div>
     <p class="i-tag">Joias para todos os momentos.</p>
   </div>
@@ -435,7 +449,7 @@ a.pc-add{display:flex;align-items:center;justify-content:center}
   <div class="ann"><span class="is">Frete grátis acima de R$&nbsp;199</span><span>7% de desconto no Pix</span><span>Compras até 15h saem no mesmo dia</span><span>Garantia de 1 ano em todas as peças</span></div>
   <header class="hd">
     <div class="bar wrap">
-      <a class="logo" href="#" aria-label="Duquesa Semi Joias, início"><svg class="lg" viewBox="312.0 392.9 1291.9 295.7" role="img" aria-label="Duquesa Semi Joias" fill="currentColor"><use class="lv" href="#f-lv"/><use class="sp sp0" href="#f-s0"/><use class="sp sp1" href="#f-s1"/><use class="sp sp2" href="#f-s2"/><use class="sp sp3" href="#f-s3"/><use class="wd" href="#f-wd"/></svg></a>
+      <a class="logo" href="#" aria-label="Duquesa Semi Joias, início"><svg class="lg" viewBox="0 0 332 64" role="img" aria-label="Duquesa Semi Joias" fill="currentColor"><g class="lv" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><polygon points="20,4 44,4 60,20 60,44 44,60 20,60 4,44 4,20"/><polygon points="26,18 38,18 46,26 46,38 38,46 26,46 18,38 18,26"/><path d="M20 4L26 18M44 4L38 18M60 20L46 26M60 44L46 38M44 60L38 46M20 60L26 46M4 44L18 38M4 20L18 26"/></g><text class="wd" x="90" y="42.5" font-family="Poppins,sans-serif" font-weight="300" font-size="29" textLength="240" lengthAdjust="spacing">DUQUESA</text></svg></a>
       <nav class="nav" aria-label="Principal"><a class="ul" href="#">Novidades</a><a class="ul" href="#">Moissanite</a><a class="ul" href="#">Prata 925</a><a class="ul" href="#">Semijoias</a><a class="ul" href="#">Aço inox</a><a class="ul" href="#">Presentes</a></nav>
       <div class="acts"><a class="ico" href="https://www.instagram.com/duqsaa_" target="_blank" rel="noopener" aria-label="Instagram da Duquesa"><svg><use href="#i-ig"/></svg></a><button class="ico menu" type="button" aria-label="Abrir menu"><svg><use href="#i-menu"/></svg></button></div>
     </div>
@@ -453,7 +467,7 @@ a.pc-add{display:flex;align-items:center;justify-content:center}
   </section>
 
   <section class="wrap v-say">
-    <div class="ic rv"><svg class="ic" viewBox="636.0 310.0 650.5 589.7" aria-hidden="true" fill="currentColor"><use class="lv" href="#i-lv"/><use class="sp sp0" href="#i-s0"/><use class="sp sp1" href="#i-s1"/><use class="sp sp2" href="#i-s2"/><use class="sp sp3" href="#i-s3"/></svg></div>
+    <div class="ic rv"><svg class="ic gem" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><polygon points="20,4 44,4 60,20 60,44 44,60 20,60 4,44 4,20" pathLength="1"/><polygon points="26,18 38,18 46,26 46,38 38,46 26,46 18,38 18,26" pathLength="1"/><path d="M20 4L26 18M44 4L38 18M60 20L46 26M60 44L46 38M44 60L38 46M20 60L26 46M4 44L18 38M4 20L18 26" pathLength="1"/></svg></div>
     <p data-words>Cada peça Duquesa é escolhida para acompanhar você: no dia a dia, no jantar, no presente que diz o que as palavras não alcançam.</p>
   </section>
 
@@ -546,7 +560,7 @@ a.pc-add{display:flex;align-items:center;justify-content:center}
     <form class="rv" data-nl><label class="vh" for="v-mail">Seu e-mail</label><input id="v-mail" type="email" placeholder="Seu e-mail" required autocomplete="email"><button type="submit">Quero receber <svg><use href="#i-ar"/></svg></button></form>
   </section>
   <footer class="ft"><div class="wrap"><div class="ft-g">
-<div><a class="logo" href="#" aria-label="Duquesa Semi Joias"><svg class="lg" viewBox="312.0 392.9 1291.9 295.7" role="img" aria-label="Duquesa Semi Joias" fill="currentColor"><use class="lv" href="#f-lv"/><use class="sp sp0" href="#f-s0"/><use class="sp sp1" href="#f-s1"/><use class="sp sp2" href="#f-s2"/><use class="sp sp3" href="#f-s3"/><use class="wd" href="#f-wd"/></svg></a><p style="margin-top:22px;max-width:22em;opacity:.85">Joias e semijoias para todos os momentos. Loja em Agudos, SP, e envio para todo o Brasil.</p><a class="lnk" href="https://www.instagram.com/duqsaa_" target="_blank" rel="noopener" style="margin-top:8px"><svg><use href="#i-ig"/></svg><span>@duqsaa_</span></a></div>
+<div><a class="logo" href="#" aria-label="Duquesa Semi Joias"><svg class="lg" viewBox="0 0 332 64" role="img" aria-label="Duquesa Semi Joias" fill="currentColor"><g class="lv" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><polygon points="20,4 44,4 60,20 60,44 44,60 20,60 4,44 4,20"/><polygon points="26,18 38,18 46,26 46,38 38,46 26,46 18,38 18,26"/><path d="M20 4L26 18M44 4L38 18M60 20L46 26M60 44L46 38M44 60L38 46M20 60L26 46M4 44L18 38M4 20L18 26"/></g><text class="wd" x="90" y="42.5" font-family="Poppins,sans-serif" font-weight="300" font-size="29" textLength="240" lengthAdjust="spacing">DUQUESA</text></svg></a><p style="margin-top:22px;max-width:22em;opacity:.85">Joias e semijoias para todos os momentos. Loja em Agudos, SP, e envio para todo o Brasil.</p><a class="lnk" href="https://www.instagram.com/duqsaa_" target="_blank" rel="noopener" style="margin-top:8px"><svg><use href="#i-ig"/></svg><span>@duqsaa_</span></a></div>
 <div><h4>LOJA</h4><ul><li><a href="#">Moissanite</a></li><li><a href="#">Prata 925</a></li><li><a href="#">Semijoias</a></li><li><a href="#">Aço inox</a></li><li><a href="#">Presentes</a></li></ul></div>
 <div><h4>AJUDA</h4><ul><li><a href="#entregas" data-pg="entregas">Entregas e prazos</a></li><li><a href="#trocas" data-pg="trocas">Trocas e devoluções</a></li><li><a href="#cuidados" data-pg="cuidados">Cuidados com as joias</a></li><li><a href="#medidas" data-pg="medidas">Guia de medidas</a></li></ul></div>
 <div><h4>DUQUESA</h4><ul><li><a href="#sobre" data-pg="sobre">Sobre a marca</a></li><li><a href="#atendimento" data-pg="atendimento">Atendimento</a></li><li><a href="https://wa.me/5514991831433" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="https://www.instagram.com/duqsaa_" target="_blank" rel="noopener">Instagram</a></li></ul></div>
@@ -688,18 +702,18 @@ document.addEventListener('click',e=>{
 $$('[data-nl]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const p=document.createElement('p');p.className='ok';p.textContent='Obrigado! Você vai receber nossas novidades.';f.replaceWith(p)}));
 
 /* ---------- abertura ---------- */
-const intro=$('.intro'),vid=$('.i-v'),ring=$('.i-skip .pr'),sheen=document.getElementById('gsheen');
-const RING=69.12,WORD=3.7,END=6.9,CAP=14;
-let t0=0,raf=0,timers=[],state='idle',clock=false;
+const intro=$('.intro'),ring=$('.i-skip .pr'),sheen=document.getElementById('gsheen');
+const RING=69.12,WORD=2.9,END=6.2,CAP=14;
+let t0=0,raf=0,timers=[],state='idle';
 const startSite=()=>{site.classList.remove('on');void site.offsetWidth;site.classList.add('on');reveal();onScroll();railBar()};
-const elapsed=()=>clock||vid.paused||!vid.currentTime?(performance.now()-t0)/1000:vid.currentTime;
+const elapsed=()=>(performance.now()-t0)/1000;
 function endIntro(){
   if(state!=='playing')return;state='ending';
   timers.forEach(clearTimeout);timers=[];cancelAnimationFrame(raf);
   site.inert=false;root.classList.remove('intro-lock');
   intro.classList.add('out');
   timers.push(setTimeout(startSite,450));
-  timers.push(setTimeout(()=>{root.classList.remove('intro-show');vid.pause();state='idle'},1300));
+  timers.push(setTimeout(()=>{root.classList.remove('intro-show');state='idle'},1300));
 }
 function frame(){
   const t=elapsed();
@@ -714,18 +728,9 @@ function playIntro(){
   closeMenu();scrollTo(0,0);
   root.classList.add('intro-show','intro-lock');
   intro.classList.remove('out','w','still','ready');void intro.offsetWidth;
-  site.inert=true;state='playing';clock=false;
+  site.inert=true;state='playing';
   requestAnimationFrame(()=>intro.classList.add('ready'));
-  let started=false;
-  const go=()=>{if(started||state!=='playing')return;started=true;t0=performance.now();frame()};
-  const still=()=>{if(started)return;clock=true;vid.pause();intro.classList.add('still');go();t0-=2200};
-  vid.muted=true;
-  try{vid.currentTime=0}catch(_){}
-  const p=vid.play();
-  vid.addEventListener('playing',go,{once:true});
-  if(p&&p.catch)p.catch(still);
-  vid.addEventListener('error',still,{once:true});
-  timers.push(setTimeout(still,3200));           /* o vídeo demorou: segue com a imagem final */
+  t0=performance.now();frame();
   timers.push(setTimeout(endIntro,CAP*1000));    /* nunca prende a pessoa na abertura */
 }
 $('.i-skip').addEventListener('click',endIntro);
