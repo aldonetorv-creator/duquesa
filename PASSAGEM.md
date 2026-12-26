@@ -46,8 +46,9 @@ Documento para quem continua este projeto. Escrito ao fim da conversa na nuvem q
 ```
 public/                 o que vai ao ar
   index.html            a página inteira: HTML, CSS e JS no mesmo arquivo (~88 KB)
-  media/abertura-2.mp4  vídeo da abertura (960x960, 6 s, 30 fps, H.264, sem áudio)
-  media/abertura-2.webp último quadro do vídeo, usado se o vídeo não tocar
+  media/abertura-3.mp4  vídeo da abertura, logo Brilhante em ouro (1200x1200, 6 s, 60 fps, H.264, sem áudio)
+  media/abertura-3.webp último quadro do vídeo, usado se o vídeo não tocar
+  media/abertura-2.*    vídeo do ícone antigo (folha e estrelas), fora de uso
   img/*.webp            renders das joias
   fonts/ + fonts.css    Italiana e Poppins 300/400/500 (woff2, locais)
   favicon.svg           ícone dourado sobre o verde
@@ -64,7 +65,7 @@ fontes/testes/          testes com Playwright (desktop, celular e gravação da 
 - **Antes de pintar a tela:** um script no `<head>` põe `intro-show` e `intro-lock` no `<html>`. Quem tem "reduzir movimento" ligado no sistema vê o site direto, sem abertura.
 - **Bloco central:** `.intro` → `.i-stage` (coluna centralizada com flexbox) → três partes:
   - `.i-media` (vídeo e imagem final, com máscara circular);
-  - `.i-word` (o nome "DUQUESA SEMI JOIAS" em SVG, com gradiente dourado e um brilho animado `#gsheen`);
+  - `.i-word` (o nome "DUQUESA" em SVG, com gradiente dourado e um brilho animado `#gsheen`);
   - `.i-tag` ("Joias para todos os momentos.").
 - **Tamanho:** tudo depende da variável `--st`.
   - Desktop: `min(56vh, 40vw, 520px)`
@@ -100,36 +101,35 @@ fontes/testes/          testes com Playwright (desktop, celular e gravação da 
 
 ## 8. Refazer o vídeo da abertura (`fontes/abertura/`)
 
-- **Ferramentas:** Blender 5 como módulo Python (`pip install bpy`, Python 3.13), Cycles na CPU e ffmpeg.
-- **Peças:** `pecas/*.svg` são a folha e as 4 estrelas do ícone, extraídas do SVG da marca.
-  - O arquivo da marca desenha **cada forma duas vezes**, uma sobre a outra. O script descarta a cópia, senão as estrelas saem pretas.
-- **Testar um quadro:**
+- **`brilhante.py`** é o vídeo atual (logo Brilhante). `intro.py` é o do ícone antigo e serviu de base: mesmas luzes, mesmo ouro e mesmo fundo.
+- **Ferramentas:** Blender 5 como módulo Python (`pip install bpy pillow`, Python 3.13), Cycles e ffmpeg.
+- **Testar quadros** (posição de 0 a 1 no vídeo, tamanho em px). Saem em `saida/b_test_*.png`:
 
   ```bash
-  python intro.py test 180 480
+  python brilhante.py test 0.5,1.0 480
   ```
 
-  O resultado sai em `saida/test_0180.png`.
-- **Renderizar tudo:**
+- **Renderizar tudo** (tamanho, fps, primeiro e último quadro):
 
   ```bash
-  python intro.py anim 1 960
+  GPU=ONEAPI python brilhante.py anim 1200 60 1 360
   ```
 
-  São 180 quadros, cerca de 27 min em 4 núcleos.
+  São 360 quadros, cerca de 40 min numa placa Intel Arc. Quadros já prontos são pulados, então dá para parar e continuar. Sem `GPU`, usa o processador, bem mais lento. `AMOSTRAS=24` serve para testes rápidos.
 - **Montar o vídeo:**
 
   ```bash
-  ./gerar-video.sh abertura-3
+  ./gerar-video.sh abertura-4 b_frames 60
   ```
 
-  Ele grava `public/media/abertura-3.mp4` e `.webp`. Depois troque os nomes no `index.html`.
+  Ele grava `public/media/abertura-4.mp4` e `.webp`. Depois troque os nomes no `index.html`.
 - **Cena:**
-  - ícone dourado `#e9b968` (metal com rugosidade 0,26), girando de -42° até 0;
+  - a pedra é desenhada no código, com a mesma geometria do SVG da logo;
+  - ouro `#e9b968`, girando até ficar de frente;
+  - as 8 facetas cheias giram e pousam uma a uma, com um lampejo leve;
   - luz suave em degradê por cima, contraluzes quentes e uma faixa de luz que atravessa o ouro;
-  - estrelas surgindo com um leve brilho;
   - fundo verde escuro com brilho radial;
-  - a câmera se aproxima até o ícone ocupar cerca de 60% do quadro.
+  - a câmera se aproxima até a pedra ocupar cerca de 60% do quadro.
 
 ## 9. Testes (`fontes/testes/`)
 
